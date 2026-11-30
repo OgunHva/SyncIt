@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "patches": [
     {
       "name": "Color comment scores",
@@ -111,7 +111,7 @@
       "options": []
     },
     {
-      "name": "Keep links in post previews",
+      "name": "Make preview links tappable",
       "description": "Keeps links in the text under a post tappable in feed previews, where Sync otherwise drops them. Only the links are restored, so the text keeps the size chosen in the app's settings.",
       "default": true,
       "category": null,

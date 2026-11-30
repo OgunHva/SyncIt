@@ -16,7 +16,7 @@ private const val EXTENSION_CLASS_DESCRIPTOR =
 
 @Suppress("unused")
 val keepPreviewLinksPatch = patch(
-    name = "Keep links in post previews",
+    name = "Make preview links tappable",
     description = "Keeps links in the text under a post tappable in feed previews, " +
             "where Sync otherwise drops them. Only the links are restored, so the text keeps " +
             "the size chosen in the app's settings.",
@@ -50,7 +50,14 @@ val keepPreviewLinksPatch = patch(
                     reference.name == "p" &&
                     reference.returnType == "V" &&
                     reference.parameterTypes.isEmpty()
-        }?.index ?: error("Could not find where the parser drops the spans.")
+        }?.index
+
+        // Nothing left to replace means another bundle already put its own keeper here, such as
+        // Sync Up's "Keep the links in the text of a post". Its patch runs first and is
+        // equivalent, so this one steps aside instead of failing the whole patch run.
+        if (dropCall == null) {
+            return@execute
+        }
 
         val builderRegister =
             method.getInstruction<FiveRegisterInstruction>(dropCall).registerC
