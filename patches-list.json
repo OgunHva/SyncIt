@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "patches": [
     {
       "name": "Color comment scores",
@@ -193,7 +193,7 @@
     },
     {
       "name": "Use /user/ for profiles",
-      "description": "Replaces the deprecated /u profile endpoint with /user, which Reddit still serves. User profile requests (about, friend and unfriend) use this path, so profiles fail to load without it.",
+      "description": "Rewrites the deprecated /u profile path to /user when a Reddit request is built, which Reddit still serves. Safe beside another bundle's string-based fix.",
       "default": true,
       "category": null,
       "compatiblePackages": [

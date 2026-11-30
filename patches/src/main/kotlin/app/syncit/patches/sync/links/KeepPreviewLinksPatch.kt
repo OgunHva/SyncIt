@@ -1,7 +1,7 @@
 package app.syncit.patches.sync.links
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.syncit.patches.sync.Constants.SYNC_FOR_REDDIT
@@ -62,10 +62,16 @@ val keepPreviewLinksPatch = patch(
         val builderRegister =
             method.getInstruction<FiveRegisterInstruction>(dropCall).registerC
 
-        method.replaceInstruction(
+        // Keep the drop call itself, so another bundle's patch that replaces it still finds it.
+        // Remember the links before it and put them back after it, whichever order the two
+        // bundles are applied in.
+        method.addInstructions(
+            dropCall + 1,
+            "invoke-static { v$builderRegister }, $EXTENSION_CLASS_DESCRIPTOR->restore(Loc/c;)V"
+        )
+        method.addInstructions(
             dropCall,
-            "invoke-static { v$builderRegister }, " +
-                    "$EXTENSION_CLASS_DESCRIPTOR->keepDrawing(Loc/c;)V"
+            "invoke-static { v$builderRegister }, $EXTENSION_CLASS_DESCRIPTOR->save(Loc/c;)V"
         )
     }
 }
