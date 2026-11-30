@@ -78,6 +78,7 @@ val cardScoreToBottomPatch = patch(
                 inlineFlair.setAttribute("android:layout_height", "wrap_content")
                 inlineFlair.setAttribute("android:layout_gravity", "center_vertical")
                 inlineFlair.setAttribute("android:layout_marginStart", "8.0dip")
+                inlineFlair.setAttribute("android:layout_marginEnd", "8.0dip")
                 inlineFlair.removeAttribute("android:layout_marginTop")
                 flair.remove()
             }
